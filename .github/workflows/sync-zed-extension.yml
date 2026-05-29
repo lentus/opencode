@@ -18,9 +18,11 @@ jobs:
 
       - name: Get version tag
         id: get_tag
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
         run: |
           if [ "${{ github.event_name }}" = "release" ]; then
-            TAG="${{ github.event.release.tag_name }}"
+            TAG="$TAG_NAME"
           else
             TAG=$(git tag --list 'v[0-9]*.*' --sort=-version:refname | head -n 1)
           fi

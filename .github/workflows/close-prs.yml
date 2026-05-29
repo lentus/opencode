@@ -33,13 +33,13 @@ jobs:
       - name: Close old PRs without enough positive reactions
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          MAX_CLOSE: ${{ inputs['max-close'] }}
         run: |
-          max_close="${{ inputs['max-close'] }}"
-          if [ -z "$max_close" ]; then
-            max_close="50"
+          if [ -z "$MAX_CLOSE" ]; then
+            MAX_CLOSE="50"
           fi
 
-          args=("--threshold" "2" "--age-months" "1" "--sleep-ms" "20000" "--max-close" "$max_close")
+          args=("--threshold" "2" "--age-months" "1" "--sleep-ms" "20000" "--max-close" "$MAX_CLOSE")
 
           if [ "${{ github.event_name }}" = "schedule" ]; then
             args+=("--execute")
